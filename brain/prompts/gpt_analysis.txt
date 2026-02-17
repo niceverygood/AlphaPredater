@@ -1,0 +1,49 @@
+Analyze the cryptocurrency asset {symbol} for futures trading purposes.
+
+CURRENT MARKET DATA:
+- Composite Signal Score: {composite_score}/100
+- Signal Direction: {direction}
+- Signal Confidence: {confidence}
+
+INDICATOR BREAKDOWN:
+{indicator_details}
+
+Provide a comprehensive research report covering:
+
+1. NEWS_SUMMARY: Summarize the most important news from the last 24-48 hours affecting {symbol}. Include source credibility assessment.
+
+2. SENTIMENT_SCORE: Rate overall market sentiment from -1.0 (extremely bearish) to 1.0 (extremely bullish). Base this on actual data, not opinion.
+
+3. UPCOMING_CATALYSTS: List ALL known upcoming events that could impact price:
+   - Token unlocks and vesting schedules
+   - Protocol upgrades or hard forks
+   - Partnership announcements
+   - Regulatory decisions
+   - Conference presentations
+   - Listing/delisting events
+
+4. RED_FLAGS: List any risk factors:
+   - Smart contract vulnerabilities or audit concerns
+   - Team/founder controversies
+   - Regulatory risks
+   - Unusual whale movements
+   - Exchange deposit/withdrawal issues
+   - FUD or scam allegations
+
+5. SECTOR: Classify the asset's primary sector (DeFi, Gaming, AI, L1, L2, Meme, Infrastructure, etc.)
+
+6. COMPETITIVE_POSITION: Brief assessment of the asset's position within its sector compared to competitors.
+
+7. CONFIDENCE: Your confidence level (0-1) in the accuracy of this report.
+
+RESPOND IN THIS EXACT JSON FORMAT:
+{{
+    "symbol": "{symbol}",
+    "news_summary": "string",
+    "sentiment_score": float,
+    "upcoming_catalysts": ["string"],
+    "red_flags": ["string"],
+    "sector": "string",
+    "competitive_position": "string",
+    "confidence": float
+}}

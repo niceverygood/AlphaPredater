@@ -1,0 +1,38 @@
+Cross-validate the following research report for {symbol}.
+This report was generated from RAW market data only (price, volume, funding, OI) - no RSI, MACD, or other human-defined indicators.
+
+ORIGINAL GPT RESEARCH REPORT:
+{gpt_report_json}
+
+CONTEXT: When signal data is N/A, verify the report against internal consistency, factual claims, and the raw_interpretation field.
+
+YOUR TASK:
+1. Verify each major claim in the report
+2. Check for internal contradictions within the report
+3. Assess overall report accuracy
+4. Provide adjusted sentiment based on your verification
+5. Identify any historical analogues (similar market conditions in the past)
+
+For each key claim, provide a verification entry:
+- claim: The specific claim being verified
+- verified: true/false
+- evidence: What supports or contradicts this claim
+- confidence: Your confidence in the verification (0-1)
+
+RESPOND IN THIS EXACT JSON FORMAT:
+{{
+    "symbol": "{symbol}",
+    "verification_results": [
+        {{
+            "claim": "string",
+            "verified": boolean,
+            "evidence": "string",
+            "confidence": float
+        }}
+    ],
+    "contradictions": ["string"],
+    "accuracy_score": float,
+    "adjusted_sentiment": float,
+    "confidence": float,
+    "historical_analogues": ["string"]
+}}

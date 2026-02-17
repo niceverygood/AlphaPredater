@@ -1,0 +1,61 @@
+You are making final trading decisions based on the following verified research data.
+
+CURRENT PORTFOLIO STATE:
+- Total Equity: ${total_equity:,.2f}
+- Open Positions: {open_positions}
+- Current Tier: {tier}
+- Daily P&L: {daily_pnl_pct}%
+- Available Leverage: {max_leverage}x
+- Max Position Size: {max_position_pct}%
+
+VALIDATED RESEARCH REPORTS:
+{validated_reports_json}
+
+SIGNAL SCORES SUMMARY:
+{signal_summary}
+
+INSTRUCTIONS:
+1. Review ALL validated reports holistically
+2. For each potential trade, FIRST write why it might fail (counter-argument)
+3. Calculate Expected Value for each candidate
+4. Select TOP 5 (or fewer) trades ranked by Expected Value
+5. Set precise entry, stop-loss, and 3-tier take-profit levels
+6. Size positions based on confidence (Kelly Criterion principles)
+7. Ensure sector diversification (max 2 per sector)
+8. Balance long/short exposure where possible
+
+For EACH recommendation provide:
+- Entry price (specific level, not ranges)
+- Stop loss (exactly 2% from entry or tighter)
+- Take Profit 1 (30% of position): ~6% from entry
+- Take Profit 2 (30% of position): ~12% from entry
+- Take Profit 3 (40% of position): ~20% from entry
+- Leverage (within tier limits)
+- Reasoning (why enter this trade)
+- Counter-argument (why this trade might fail)
+
+RESPOND IN THIS EXACT JSON FORMAT:
+{{
+    "recommendations": [
+        {{
+            "rank": int,
+            "symbol": "string",
+            "direction": "LONG" or "SHORT",
+            "entry_price": float,
+            "stop_loss": float,
+            "take_profit": [float, float, float],
+            "leverage": int,
+            "position_size_pct": float,
+            "confidence": float,
+            "reasoning": "string",
+            "counter_argument": "string",
+            "risk_reward_ratio": float,
+            "sector": "string",
+            "expected_value": float
+        }}
+    ],
+    "market_assessment": "string",
+    "risk_notes": "string"
+}}
+
+If no trades meet your criteria, return: {{"recommendations": [], "market_assessment": "string", "risk_notes": "No suitable opportunities found"}}

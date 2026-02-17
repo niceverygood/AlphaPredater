@@ -1,0 +1,9 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: "alpha-predator"
+    static_configs:
+      - targets: ["app:9090"]  # metrics server (start_metrics_server)
+    metrics_path: /metrics

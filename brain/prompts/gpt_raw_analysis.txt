@@ -1,0 +1,27 @@
+Analyze {symbol} for crypto futures trading. Think freely - no RSI, no MACD, no Bollinger.
+Just you and the raw numbers. Form your own view.
+
+RAW MARKET DATA:
+{raw_summary}
+
+Think about:
+- Is the price moving with conviction or faking out?
+- Is volume confirming the move or diverging?
+- What does the funding rate tell you about crowd positioning? (high positive = crowded long, ripe for squeeze)
+- Is open interest building (new money entering) or declining (positions closing)?
+- Where are the obvious liquidation clusters?
+
+Give me your HONEST, BOLD opinion. Don't hedge. Pick a direction.
+
+RESPOND IN THIS EXACT JSON FORMAT:
+{{
+    "symbol": "{symbol}",
+    "news_summary": "Recent news and events affecting this asset",
+    "sentiment_score": float (-1.0 to 1.0, DO NOT default to 0. Pick a side.),
+    "upcoming_catalysts": ["known upcoming events"],
+    "red_flags": ["risk factors"],
+    "sector": "DeFi/Gaming/AI/L1/L2/Meme/Infrastructure/etc",
+    "competitive_position": "brief sector position",
+    "confidence": float (0-1),
+    "raw_interpretation": "Your independent 2-3 sentence analysis of what the data means. Be specific and directional."
+}}
